@@ -39,6 +39,22 @@ $this->insert('sys_menu',
 $this->update('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0],'id=1')->execute();
 ```
 
+**bindValue**
+- 单个占位符的绑定
+```
+例如：
+$this->update('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0],'id=:id')
+     -> bindValue(':id',1)->execute();
+```
+
+**bindValues**
+- 单个占位符的绑定
+```
+例如：
+$this->update('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0],'type=? AND isdel=?')
+     -> bindValues([1,2])->execute();
+```
+
 **fetch**
 - 获取单行数据
 ```
@@ -69,4 +85,20 @@ $query = $db->setSql('SELECT * FROM user ORDER BY us_id DESC')->batch(10);//每�
 foreach ($query as $k=>$v){
     echo $v['us_id'].'<br>';
 }
+```
+
+**getColumnName**
+- 返回对应表的列名信息
+```
+例如：
+$cols = $this->getColumnName('test');
+print_r($cols);
+```
+
+**lastInsertId**
+- 返回插入的最后ID
+```
+例如：
+$lastid = $this->lastInsertId();
+echo $lastid;
 ```
