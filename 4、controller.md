@@ -1,6 +1,6 @@
-控制器用法介绍
+控制器简单实例
 ========================================
-**H2O controller** -- H2O是基于MVC模式来开发的，本章介绍控制器常用方法
+**H2O controller** -- H2O是基于MVC模式来开发的，本章以两个简单实例，揭示controller的规范
 
 **simple web application**
 - Web应用控制器简单应用,默认首页实例
