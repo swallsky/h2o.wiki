@@ -1,74 +1,62 @@
-应用程序初始化
+控制器用法介绍
 ========================================
-**H2O app init** -- 应用程序初始化，即入口程序编写
+**H2O controller** -- H2O是基于MVC模式来开发的，本章介绍控制器常用方法
 
-**web application**
-- Web应用程序初始化，Web入口程序编写实例
+**simple web application**
+- Web应用控制器简单应用,默认首页实例
 ```
 例如：
-file：/web/index.php
+file：/mdls/crm/controllers/site.php
 <?php
-$rootpath = dirname(dirname(__DIR__));
-require($rootpath . '/vendor/ybluesky/h2o/h2o.php');
-(new H2O\web\Application(include($rootpath.'/configs/crm.php')))->run();
+namespace app\crm\controllers;
+use H2O\web\Controller;
+class Site extends Controller
+{
+    /**
+     * 构造函数
+     */
+    public function __construct()
+    {
+        parent::__construct();
+        $this->clearLayout(); // 清空布局
+    }
+    /**
+     * 默认首页
+     */
+    public function actIndex()
+    {
+        return $this->render('index');
+    }
+}
 ?>
 ```
 
-**command line application**
-- 应用程序初始化，Web入口程序编写实例
+**simple command line application**
+- 命令行控制器实例
 ```
-例如(linux)：
-file：/command
-#!/usr/bin/env php
+例如：
+file：/command/controllers/Hello.php
 <?php
-require(__DIR__ . '/vendor/ybluesky/h2o/h2o.php');
-(new H2O\console\Application(include(__DIR__.'/configs/cmd.php')))->run();
+namespace app\command\controllers;
+use H2O\console\Controller,H2O\helpers\Stdout;
+class Hello extends Controller
+{
+	/**
+	 * 命令行使用方法
+	 */
+	public function actHelp()
+	{
+		Stdout::title('Welcome to First example!');
+		return Stdout::get();
+	}
+	/**
+	 * 默认首页
+	 * @return string
+	 */
+	public function actIndex()
+	{
+		return 'Hello world';
+	}
+}
 ?>
-```
-```
-例如(windows)：
-file：/command
-#!/usr/bin/env php
-<?php
-require(__DIR__ . '/vendor/ybluesky/h2o/h2o.php');
-(new H2O\console\Application(include(__DIR__.'/configs/cmd.php')))->run();
-?>
-file：/command.bat
-@echo off
-@setlocal
-set H2O_PATH=%~dp0
-if "%PHP_COMMAND%" == "" set PHP_COMMAND=php.exe
-"%PHP_COMMAND%" "%H2O_PATH%command" %*
-@endlocal
-```
-
-**configs code**
-- 应用初始化时的配置参数
-```
-file:/configs/crm.php
-<?php
-/**
- * 系统公共配置信息
- */
-return [
-    'version'    =>   '0.0.9', //系统版本号
-    'runner'     =>   'dev', //prod:生产环境，dev:开发环境，test:测试环境 默认情况下为prod
-    'basePath'   =>   dirname(__DIR__).DS.'mdls'.DS.'crm', //程序主目录
-    'defaultLayout' => 'layout.index',//默认布局
-    'debug'      =>   true, //查看程序执行情况 例如运行时间、消耗内存等
-    'db'         =>   [
-            'db'   =>  [ //默认库
-                 'host'	        =>	'localhost',
-                 'username'	=>	'root',
-                 'password'	=>	'123',
-                 'dbname'	=>	'detest'
-            ],
-            'log'  =>  [ //Log数据库 也是默认库
-                 'host'		=>	'localhost',
-                 'username'	=>	'root',
-                 'password'	=>	'123',
-                 'dbname'	=>	'log'
-            ]
-    ] //数据库配置信息
-];
 ```
