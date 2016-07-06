@@ -23,7 +23,13 @@ echo $sql;
 例如1：单条插入
 $this->insert('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0])->execute();
 例如2：多条信息插入
-$this->insert('sys_menu',[[1,'first menu',0],[2,'second menu',1]],['sm_id','sm_title,'sm_pid'])->execute();
+$this->insert('sys_menu',
+  [
+     [1,'first menu',0],
+     [2,'second menu',1]
+  ],
+  ['sm_id','sm_title,'sm_pid']
+)->execute();
 ```
 
 **update**
