@@ -2,6 +2,52 @@
 ========================================
 **H2O app init** -- 应用程序初始化，即入口程序编写
 
+**apache urlrewrite**
+- H2O框架，必须需要开启url rewrite模式，以下是apache实例
+```
+例如：
+file：/web/.htaccess
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+```
+
+**nginx urlrewrite**
+- H2O框架，必须需要开启url rewrite模式，以下是nginx实例
+```
+例如：
+file：conf/vhost/test.conf
+server {
+        listen       80;
+        server_name  crm.test.com;
+        index index.html index.htm index.php;
+        root 站点目录;
+        location / {
+                index index.php;
+                if (!-e $request_filename){
+                        rewrite ^/crm/(.*) /crm/index.php last;
+                        rewrite ^/mms/(.*) /mms/index.php last;
+                }
+        }
+        location ~ .*\.(php|php5)?$
+        {
+                #fastcgi_pass  unix:/tmp/php-cgi.sock;
+                fastcgi_pass  127.0.0.1:9000;
+                fastcgi_index index.php;
+                include fastcgi.conf;
+        }
+        location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$
+        {
+                expires 30d;
+        }
+        location ~ .*\.(js|css)?$
+        {
+                expires 1h;
+        }
+}   
+```
+
 **web application**
 - Web应用程序初始化，Web入口程序编写实例
 ```
