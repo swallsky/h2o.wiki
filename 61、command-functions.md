@@ -17,6 +17,14 @@ $sql = $this->getSql();
 echo $sql;
 ```
 
+**getRawSql**
+- 获取当前操作解析后SQL语句，主要用于调试程序等
+```
+例如：
+$sql = $this->insert('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0])->getRawSql();
+echo $sql;
+```
+
 **insert**
 - 写入数据到数据库,插入成功返回true,否则返回false
 ```
