@@ -41,3 +41,32 @@ if "%PHP_COMMAND%" == "" set PHP_COMMAND=php.exe
 "%PHP_COMMAND%" "%H2O_PATH%command" %*
 @endlocal
 ```
+
+**configs code**
+- 应用初始化时的配置参数
+```
+file:/configs/crm.php
+<?php
+/**
+ * 系统公共配置信息
+ */
+return [
+    'version'    =>   '0.0.9', //系统版本号
+    'runner'     =>   'dev', //prod:生产环境，dev:开发环境，test:测试环境 默认情况下为prod
+    'debug'      =>   true, //查看程序执行情况 例如运行时间、消耗内存等
+    'db'							=>	[
+	    'db'	=>	[ //默认库
+		    'host'			=>	'localhost',
+		    'username'	=>	'root',
+		    'password'	=>	'123',
+		    'dbname'	=>	'detest'
+	    ],
+		'log'	=>	[ //Log数据库 也是默认库
+			'host'			=>	'localhost',
+			'username'	=>	'root',
+			'password'	=>	'123',
+			'dbname'	=>	'test'
+		]
+    ] //数据库配置信息
+];
+```
