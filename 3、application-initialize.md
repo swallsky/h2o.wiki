@@ -56,16 +56,16 @@ return [
     'debug'      =>   true, //查看程序执行情况 例如运行时间、消耗内存等
     'db'							=>	[
 	    'db'	=>	[ //默认库
-		    'host'			=>	'localhost',
+		    'host'	=>	'localhost',
 		    'username'	=>	'root',
 		    'password'	=>	'123',
 		    'dbname'	=>	'detest'
 	    ],
 		'log'	=>	[ //Log数据库 也是默认库
-			'host'			=>	'localhost',
+			'host'		=>	'localhost',
 			'username'	=>	'root',
 			'password'	=>	'123',
-			'dbname'	=>	'test'
+			'dbname'	=>	'log'
 		]
     ] //数据库配置信息
 ];
