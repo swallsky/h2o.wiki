@@ -20,6 +20,14 @@ $this->render('index');
 $this->render('index',['data'=>'data info']);
 ```
 
+**assign**
+- 全局模板渲染函数
+```
+例如：
+$this->assign('data',['d'=>'hello world']);
+可在模板中，直接使用变量$data
+```
+
 **loadModule**
 - 加载其他模块函数,该方法可以在控制中导入其他模板，在View中也可以直接加载其他模板，详情见View函数方法介绍
 ```
