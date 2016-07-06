@@ -27,3 +27,32 @@ $this->render('index',['data'=>'data info']);
 $loadmd = $this->loadModule('test.other');
 return $this->render('index',['loadm'=>$loadmd]);
 ```
+
+**setLayout**
+- 除了默认布局参数defaultLayout外，也可以动态的设置布局，使用setLayout，即可以变化默认布局信息
+```
+例如：
+$this->setLayout('layout.test');
+```
+
+**getLayout**
+- 获取布局信息
+```
+例如：
+$lyinfo = $this->getLayout();
+echo $lyinfo;
+```
+
+**clearLayout**
+- 清空布局
+```
+例如：
+$this->clearLayout();
+```
+
+**redirect**
+- 重定向跳转
+```
+例如：
+$this->redirect('site.index?token=123333');
+```
