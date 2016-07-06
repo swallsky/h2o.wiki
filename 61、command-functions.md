@@ -18,7 +18,7 @@ echo $sql;
 ```
 
 **insert**
-- 写入数据到数据库
+- 写入数据到数据库,插入成功返回true,否则返回false
 ```
 例如1：单条插入
 $this->insert('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0])->execute();
@@ -33,9 +33,40 @@ $this->insert('sys_menu',
 ```
 
 **update**
-- 更改数据到数据库
+- 更改数据到数据库,插入成功返回true,否则返回false
 ```
 例如：
 $this->update('sys_menu',['sm_id'=>1,'sm_title=>'test','sm_pid'=>0],'id=1')->execute();
 ```
 
+**fetch**
+- 获取单行数据
+```
+例如：
+return $this->setSql('SELECT * FROM test WHERE id=1')->fetch();
+```
+
+**fetchAll**
+- 获取多行数据
+```
+例如：
+return $this->setSql('SELECT * FROM test')->fetchAll();
+```
+
+**rowCount**
+- 返回结果集行数
+```
+例如：
+return $this->setSql('SELECT * FROM test')->rowCount();
+```
+
+**batch**
+- 迭代批处理对象
+```
+例如：
+$db = new \H2O\db\Command();
+$query = $db->setSql('SELECT * FROM user ORDER BY us_id DESC')->batch(10);//每批次处理10行数据
+foreach ($query as $k=>$v){
+    echo $v['us_id'].'<br>';
+}
+```
