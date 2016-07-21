@@ -5,7 +5,7 @@ composer install
 **cli install**
 - 通过命令行直接安装H2O包
 ```
-composer require "ybluesky/h2o=0.5.*"
+composer require "ybluesky/h2o=0.6.*"
 ```
 
 **composer.json**
@@ -17,7 +17,7 @@ file:composer.json
     "minimum-stability": "stable",
     "require": {
     	"php": ">=5.4.0",
-    	"ybluesky/h2o": "0.5.*"
+    	"ybluesky/h2o": "0.6.*"
     },
     "autoload": {
     	"psr-4": {"app\\":"mdls"}
