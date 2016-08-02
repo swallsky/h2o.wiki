@@ -110,3 +110,11 @@ print_r($cols);
 $lastid = $this->lastInsertId();
 echo $lastid;
 ```
+
+**getTables**
+- 获取表信息
+```
+例如：
+$alltables = $this->getTables();//全部表
+$pretables = $this->getTables('log_data_');//以log_data_为前缀的表
+```
