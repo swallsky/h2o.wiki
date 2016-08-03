@@ -22,10 +22,10 @@
         exit();
     }
     $data = $obj->GetSimpleData([
-        'A' =>  ['name'],
-        'B' =>  ['sex'],
-        'C' =>  ['address'],
-        'D' =>  ['job'],
+        'A' =>  'name',
+        'B' =>  'sex',
+        'C' =>  'address',
+        'D' =>  'job',
         'E' =>  ['rdate','time','Y-m-d H:i:s'] //第一个参数为字段名 第二个为字段类型默认为string
     ]);
     //处理数据
@@ -51,10 +51,10 @@
         exit();
     }
     $queue = $obj->QueueData([
-        'A' =>  ['name'],
-        'B' =>  ['sex'],
-        'C' =>  ['address'],
-        'D' =>  ['job'],
+        'A' =>  'name',
+        'B' =>  'sex',
+        'C' =>  'address',
+        'D' =>  'job',
         'E' =>  ['rdate','time','Y-m-d H:i:s'] //第一个参数为字段名 第二个为字段类型默认为string
     ],10000);
     //循环读取切片信息
