@@ -1,6 +1,6 @@
-基于phpexcel的导入模块
+常用excel的导入使用教程
 ========================================
-**H2O phpexcel** -- 基于phpexcel包的常用导入方法
+**H2O excel** -- 基于phpexcel包封装的常用导入方法
 
 **import**
 - excel常规导入
@@ -51,7 +51,7 @@
         exit();
     }
     $queue = $obj->QueueData([
-        'A' =>  'name',
+        'A' =>  'name', //定义数据索引
         'B' =>  'sex',
         'C' =>  'address',
         'D' =>  'job',
