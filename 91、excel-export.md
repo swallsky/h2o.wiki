@@ -1,6 +1,6 @@
-基于phpexcel的导出
+常用excel的导出
 ========================================
-**H2O phpexcel** -- 基于phpexcel包的常用导出方法
+**H2O excel** -- 基于phpexcel包封装的常用导出方法
 
 **export**
 - excel常规导出
