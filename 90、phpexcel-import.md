@@ -31,7 +31,7 @@
     //处理数据
 ```
 
-**import**
+**import queue**
 - excel切片导入
 ```
 例如：
