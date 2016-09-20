@@ -84,6 +84,14 @@ return $this->setSql('SELECT * FROM test')->fetchAll();
 return $this->setSql('SELECT * FROM test')->rowCount();
 ```
 
+**pageData & fetchAll**
+- 获取翻页信息和当前页数据
+```
+例如：
+$page = $this->setSql('SELECT * FROM test')->pageData(10,'p'); //翻页数据
+$data = $thi->fetchAll();//当前页数据
+```
+
 **batch**
 - 迭代批处理对象
 ```
