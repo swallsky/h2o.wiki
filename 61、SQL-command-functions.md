@@ -84,21 +84,24 @@ return $this->setSql('SELECT * FROM test')->fetchAll();
 return $this->setSql('SELECT * FROM test')->rowCount();
 ```
 
-**pageData & fetchAll**
+**pageData**
 - 获取翻页信息和当前页数据
 ```
 例如：
 $page = $this->setSql('SELECT * FROM test')->pageData(10,'p'); //翻页数据
-//翻页数据返回数组结果为：
-'param' => $param,        //翻页参数
-'size' 	=> $size,         //每页条数，步长
-'page' 	=> $cpage,        //当前页
-'last' 	=> $ptotal,       //总页数，即最后一页
-'next' 	=> $next,         //下一页
-'prev' 	=> $up,           //上一页
-'total' => $total         //总记录数
-
-$data = $thi->fetchAll();//当前页数据
+//返回数组结果为：
+[
+    'page'   =>  [ //翻页信息
+          'param' => $param,        //翻页参数
+          'size' 	=> $size,         //每页条数，步长
+          'page' 	=> $cpage,        //当前页
+          'last' 	=> $ptotal,       //总页数，即最后一页
+          'next' 	=> $next,         //下一页
+          'prev' 	=> $up,           //上一页
+          'total' => $total         //总记录数
+    ],
+    'data'   => [] //当前页数据
+]
 ```
 
 **batch**
