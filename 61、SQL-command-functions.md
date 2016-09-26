@@ -88,7 +88,7 @@ return $this->setSql('SELECT * FROM test')->rowCount();
 - 获取翻页信息和当前页数据
 ```
 例如：
-$page = $this->setSql('SELECT * FROM test')->pageData(10,'p'); //翻页数据
+$result = $this->setSql('SELECT * FROM test')->pageData(10,'p'); //翻页数据
 //返回数组结果为：
 [
     'page'   =>  [ //翻页信息
