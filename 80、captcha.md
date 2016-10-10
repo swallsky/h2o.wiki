@@ -19,6 +19,7 @@ class Code extends Controller
     public function actIndex()
     {
        $captcha = new \H2O\captcha\Captcha();//初始化
+       //$captcha->setValue(mt_rand(1000,9999)); //设置文本内容
        $captcha->build(150, 40);//设置图像大小
        $code = $captcha->getImage();//返回图像代码信息
        $val = $captcha->getValue();//获取验证文本信息
