@@ -40,6 +40,20 @@ $this->insert('sys_menu',
 )->execute();
 ```
 
+**batchInsert**
+- 当大数据时，使用insert方法，无法分批处理，batchInsert解决insert的批处理问题
+```
+$this->batchInsert('sys_menu',
+  [
+     ['sm_id'=>1,'sm_title'=>'first menu','sm_pid'=>0],
+     ['sm_id'=>2,'sm_title'=>'second menu','sm_pid'=>0],
+     ...
+  ],
+  ['sm_id','sm_title,'sm_pid'], 
+  1000 //单批处理数量
+)->execute();
+```
+
 **update**
 - 更改数据到数据库,插入成功返回true,否则返回false
 ```
