@@ -28,5 +28,6 @@
 	     ['name'=>'测试4','sex'=>'男','address'=>'北京22','birthday'=>'1968-01-12']
 	]
      );
-     $obj->save(APP_PATH.DS.'data'.DS.'setTest');//保存文件
+     $obj->output('testexcel');//导出excel文件，默认为xlsx后缀
+     //$obj->save(APP_PATH.DS.'data'.DS.'setTest');//保存文件
 ```
